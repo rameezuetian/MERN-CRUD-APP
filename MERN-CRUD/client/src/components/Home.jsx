@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { bookBaseUrl } from "../axiosInstance";
+import { MdDelete } from "react-icons/md";
+import { FaPen } from "react-icons/fa";
+
 const Home = () => {
 
   const [bookForm , setBookForm] = useState({
@@ -10,6 +13,18 @@ const Home = () => {
     PublishDate  : "",
   
   });
+
+  const [bookList , setBookList] = useState([]);
+
+
+  const getAllbookList = async ()=>{
+    try{
+      const {data} = await bookBaseUrl.get("booklists");
+      console.log("booklist" , data);
+    }catch(error){
+      console.log(error)
+    }
+  }
 
   const handleFormChange = (e) => {
     const {name , value} = e.target;
@@ -49,7 +64,7 @@ const Home = () => {
   }
 
 
-
+const handleDelete()
 
   return (
     <div className="w-full px-5 min-h-[calc(100vh-60px)]">
@@ -144,13 +159,30 @@ const Home = () => {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              <tr className="hover:bg-gray-200">
-                <td className="px-6 py-3 whitespace-nowrap"></td>
-                <td className="px-6 py-3 whitespace-nowrap"></td>
-                <td className="px-6 py-3 whitespace-nowrap"></td>
-                <td className="px-6 py-3 whitespace-nowrap"></td>
-                <td className="px-6 py-3 whitespace-nowrap"></td>
+              {
+                bookList?.map((book , index)=>{
+                  return(
+                    <tr className="hover:bg-gray-200" key={index}>
+                <td className="px-6 py-3 whitespace-nowrap">{book.BookName}</td>
+                <td className="px-6 py-3 whitespace-nowrap">{book.BookTitle}</td>
+                <td className="px-6 py-3 whitespace-nowrap">{book.Author}</td>
+                <td className="px-6 py-3 whitespace-nowrap">{book.SellingPrice}</td>
+                <td className="px-6 py-3 whitespace-nowrap">{book.PublishDate}</td>
+                <td className="px-6 py-3 whitespace-nowrap">
+
+                  <div className="w-20 flex justify-center gap-5">
+                    <div>
+                      
+                    </div>
+
+                  </div>
+                </td>
+
               </tr>
+                  )
+                })
+              }
+              
             </tbody>
           </table>
         </div>
