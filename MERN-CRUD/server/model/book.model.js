@@ -12,11 +12,11 @@ const bookSchema  = new mongoose.Schema({
     },
     Author : {
         type :String ,
-        require : true
+        required : true
     },
     SellingPrice : {
         type :String ,
-        require : true
+        required : true
     },
     PublishData:{
         type :String ,

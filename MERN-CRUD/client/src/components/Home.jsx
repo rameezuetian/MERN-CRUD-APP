@@ -1,6 +1,56 @@
-import React from "react";
-
+import React, { useState } from "react";
+import { bookBaseUrl } from "../axiosInstance";
 const Home = () => {
+
+  const [bookForm , setBookForm] = useState({
+    BookName : "",
+    BookTitle : "",
+    Author : "",
+    SellingPrice : "",
+    PublishDate  : "",
+  
+  });
+
+  const handleFormChange = (e) => {
+    const {name , value} = e.target;
+    setBookForm((prev)=>({
+      ...prev,
+      [name] : value,
+    }));
+  };
+
+
+  const  handleSubmit  = async () =>{
+    try {
+
+      if(!bookForm.BookName || !bookForm.BookTitle || !bookForm.Author || !bookForm.SellingPrice){
+          alert("All field's are required")
+      }
+
+
+
+      const {data} = await bookBaseUrl.post("/addbook" , bookForm);
+      if(data?.Success){
+        alert(data?.Message);
+        setBookForm({
+    BookName : "",
+    BookTitle : "",
+    Author : "",
+    SellingPrice : "",
+    PublishDate  : "",
+  
+  })
+      }
+      console.log(data);
+    }catch(error){
+      console.log(error)
+
+    }
+  }
+
+
+
+
   return (
     <div className="w-full px-5 min-h-[calc(100vh-60px)]">
       <div className="w-full grid grid-cols-5 gap-3 my-4">
@@ -10,7 +60,11 @@ const Home = () => {
             type="text"
             placeholder="Book Name"
             className="w-full border border-gray-300 rounded-sm outline-1 outline-none h-8 px-2"
+            name = "BookName"
+            value = {bookForm.BookName}
+            onChange={handleFormChange}
           />
+
         </div>
         <div className="w-full flex flex-col gap-2">
           <label htmlFor="">Book Title</label>
@@ -18,6 +72,9 @@ const Home = () => {
             type="text"
             placeholder="Book Title"
             className="w-full border border-gray-300 rounded-sm outline-1 outline-none h-8 px-2"
+             name = "BookTitle"
+            value = {bookForm.BookTitle}
+            onChange={handleFormChange}
           />
         </div>
         <div className="w-full flex flex-col gap-2">
@@ -26,6 +83,9 @@ const Home = () => {
             type="text"
             placeholder="Author"
             className="w-full border border-gray-300 rounded-sm outline-1 outline-none h-8 px-2"
+             name = "Author"
+            value = {bookForm.Author}
+            onChange={handleFormChange}
           />
         </div>
         <div className="w-full flex flex-col gap-2">
@@ -34,6 +94,9 @@ const Home = () => {
             type="text"
             placeholder="Selling Price"
             className="w-full border border-gray-300 rounded-sm outline-1 outline-none h-8 px-2"
+             name = "SellingPrice"
+            value = {bookForm.SellingPrice}
+            onChange={handleFormChange}
           />
         </div>
         <div className="w-full flex flex-col gap-2">
@@ -42,11 +105,14 @@ const Home = () => {
             type="date"
             placeholder="Public Date"
             className="w-full border border-gray-300 rounded-sm outline-1 outline-none h-8 px-2"
+             name = "PublishDate"
+            value = {bookForm.PublishDate}
+            onChange={handleFormChange}
           />
         </div>
       </div>
       <div className="w-full flex justify-end">
-        <button className="bg-gray-700 text-white h-9 w-22 rounded-md cursor-pointer">
+        <button className="bg-gray-700 text-white h-9 w-22 rounded-md cursor-pointer" onClick={handleSubmit}>
           SUBMIT
         </button>
       </div>
