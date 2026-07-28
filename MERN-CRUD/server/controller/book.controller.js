@@ -63,4 +63,24 @@ const handleBookDeleteController  = async (req ,res) =>{
     }
 }
 
-module.exports = {handleBookStoreController , handleBookListController , handleBookDeleteController}
+
+
+const handleBookUpdataController = async (req, res)=>{
+    try{
+         const body = req.body;
+         const updating = await Book.updateOne({_id:body?._id},{$set:body});
+         console.log('updating' , updating)
+
+         if(updating?.acknowledged){
+            return res.json({
+                Message : "Book updated successfully !",
+                Success : true,
+            });
+         }
+    }catch(error){
+        return res.status(400).json({Message:error.message , Success:false});
+
+    }
+};
+
+module.exports = {handleBookStoreController , handleBookListController , handleBookDeleteController , handleBookUpdataController}
